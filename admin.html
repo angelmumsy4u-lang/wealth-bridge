@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Bridge · Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f1eb;
+            color: #2b2b2b;
+            min-height: 100vh;
+        }
+
+        .wealth-wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .wealth-card {
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08), 0 10px 25px rgba(0, 0, 0, 0.03);
+            padding: 2.5rem 2.8rem;
+            border: 1px solid rgba(230, 220, 210, 0.4);
+            margin-bottom: 2rem;
+            min-height: 600px;
+        }
+
+        /* Header */
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e8e0d7;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: #8b7a67;
+            background: #f0ebe5;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 2.1rem;
+            letter-spacing: -0.3px;
+            color: #2b241d;
+        }
+        .brand-name span {
+            font-weight: 400;
+            font-style: italic;
+            color: #9b8979;
+        }
+
+        .admin-badge {
+            background: #2b241d;
+            color: #f9f5f0;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admin-badge i {
+            color: #d4c9bd;
+        }
+
+        /* Admin Panel */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e8e0d7;
+        }
+
+        .admin-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2b241d;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .wealth-card { padding: 1.5rem; }
+            .dashboard-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        .accounts-panel {
+            background: #faf8f5;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #eae2d9;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #2b241d;
+        }
+
+        .panel-header i {
+            color: #9b8979;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background: #ede7e0;
+            padding: 0.5rem;
+            border-radius: 40px;
+            transition: 0.1s;
+        }
+
+        .panel-header i:hover {
+            background: #e2d8ce;
+        }
+
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .account-item {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e5dcd2;
+            transition: 0.1s;
+        }
+
+        .account-item:hover {
+            background: #fcf9f6;
+            border-color: #c9bbae;
+        }
+
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            background: #e4dbd1;
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3d352e;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .account-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .account-name {
+            font-weight: 600;
+            color: #1f1b17;
+            font-size: 0.95rem;
+        }
+
+        .account-id {
+            font-size: 0.7rem;
+            color: #8b7a67;
+            letter-spacing: 0.3px;
+        }
+
+        .account-plan {
+            font-size: 0.65rem;
+            color: #8b7a67;
+            background: #ede7e0;
+            padding: 0.1rem 0.6rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.1rem;
+        }
+
+        .balance {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #2b241d;
+            background: #f0ebe5;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+        }
+
+        .admin-funding {
+            background: #faf8f5;
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #eae2d9;
+        }
+
+        .admin-funding h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #2b241d;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-funding h3 i {
+            color: #9b8979;
+        }
+
+        .fund-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem;
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 2rem;
+            border: 1px solid #e5dcd2;
+            margin-bottom: 1rem;
+        }
+
+        .fund-row label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #5f5244;
+            min-width: 80px;
+        }
+
+        .fund-row select,
+        .fund-row input {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.5rem 0.8rem;
+            border-radius: 60px;
+            border: 1px solid #ddd2c6;
+            background: #fcfaf7;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #1f1b17;
+            outline: none;
+            transition: 0.1s;
+        }
+
+        .fund-row select:focus,
+        .fund-row input:focus {
+            border-color: #a69786;
+            background: white;
+        }
+
+        .fund-btn {
+            background: #2b241d;
+            border: none;
+            padding: 0.75rem 2.2rem;
+            border-radius: 60px;
+            color: #f9f5f0;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .fund-btn:hover {
+            background: #1f1914;
+            transform: scale(0.98);
+        }
+
+        .text-muted-small {
+            color: #9b8979;
+            font-size: 0.7rem;
+            letter-spacing: 0.2px;
+            margin-top: 0.5rem;
+        }
+
+        .footer-note {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #b7a899;
+            text-align: center;
+            letter-spacing: 0.2px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #2b241d;
+            color: #f9f5f0;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 2000;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            display: none;
+            max-width: 400px;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Login Overlay for Admin */
+        .admin-login-overlay {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .admin-login-overlay.hidden {
+            display: none;
+        }
+
+        .admin-login-box {
+            background: white;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            max-width: 420px;
+            width: 90%;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .admin-login-box h2 {
+            font-family: 'Playfair Display', serif;
+            color: #2b241d;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .admin-login-box p {
+            color: #8b7a67;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .admin-login-box input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #ddd2c6;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .admin-login-box input:focus {
+            border-color: #a69786;
+            box-shadow: 0 0 0 3px rgba(166, 151, 134, 0.1);
+        }
+
+        .admin-login-box button {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 60px;
+            background: #2b241d;
+            color: #f9f5f0;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .admin-login-box button:hover {
+            background: #1f1914;
+        }
+
+        .admin-error {
+            color: #b33c3c;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .admin-error.show {
+            display: block;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #ddd2c6;
+            background: transparent;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #5f5244;
+        }
+
+        .logout-btn:hover {
+            background: #f0ebe5;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            border: 1px solid #e5dcd2;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2b241d;
+        }
+
+        .stat-box .label {
+            color: #8b7a67;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Admin Login Overlay -->
+    <div class="admin-login-overlay" id="adminLoginOverlay">
+        <div class="admin-login-box">
+            <h2><i class="fas fa-shield-alt" style="color: #8b7a67;"></i> Admin Access</h2>
+            <p>Enter your admin password to access the panel.</p>
+            <input type="password" id="adminPasswordInput" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') verifyAdmin()">
+            <button onclick="verifyAdmin()">Access Panel <i class="fas fa-arrow-right"></i></button>
+            <div class="admin-error" id="adminError">Incorrect password. Please try again.</div>
+        </div>
+    </div>
+
+    <div class="wealth-wrapper">
+
+        <div class="wealth-card">
+
+            <!-- Header -->
+            <div class="brand-header">
+                <div class="logo-area" onclick="showToast('🏦 Wealth Bridge · Admin Panel')">
+                    <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+                    <div class="brand-name">Wealth <span>Bridge</span></div>
+                </div>
+                <div class="header-actions">
+                    <span class="admin-badge"><i class="fas fa-user-shield"></i> Admin</span>
+                    <button class="logout-btn" onclick="logoutAdmin()" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Content -->
+            <div id="adminContent" style="display: none;">
+                <div class="admin-header">
+                    <h2><i class="fas fa-users" style="color: #8b7a67;"></i> Account Management</h2>
+                </div>
+
+                <!-- Stats -->
+                <div class="admin-stats" id="statsContainer">
+                    <div class="stat-box">
+                        <div class="number" id="totalAccounts">0</div>
+                        <div class="label">Total Accounts</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="totalBalance">$0.00</div>
+                        <div class="label">Total Balance</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="zeroBalanceAccounts">0</div>
+                        <div class="label">Zero Balance</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="accounts-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-users" style="color:#8b7a67;"></i> Account Holders</h3>
+                            <i class="fas fa-rotate-right" onclick="renderAccounts()"></i>
+                        </div>
+                        <div class="account-list" id="accountList">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="text-muted-small">
+                            <i class="far fa-circle"></i> All accounts start at $0.00
+                        </div>
+                    </div>
+
+                    <div class="admin-funding">
+                        <h3><i class="fas fa-coins"></i> Fund Account</h3>
+                        <div class="fund-row">
+                            <label><i class="fas fa-user"></i> Account</label>
+                            <select id="fundAccountSelect"></select>
+                        </div>
+                        <div class="fund-row">
+                            <label><i class="fas fa-dollar-sign"></i> Amount</label>
+                            <input type="number" id="fundAmount" placeholder="0.00" value="250.00" min="0.01" step="0.01">
+                        </div>
+                        <div class="fund-row">
+                            <label><i class="fas fa-tag"></i> Reference</label>
+                            <input type="text" id="fundReference" placeholder="Deposit reference" value="Initial deposit">
+                        </div>
+                        <button class="fund-btn" onclick="fundAccount()">
+                            <i class="fas fa-arrow-up"></i> Fund Account
+                        </button>
+                        <div style="margin-top: 1rem; font-size: 0.8rem; color: #9b8979; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                            <span><i class="fas fa-circle-check" style="color: #8b7a67;"></i> Zero-balance accounts</span>
+                            <span><i class="fas fa-lock" style="color: #8b7a67;"></i> Admin-only funding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <i class="fas fa-circle" style="color: #cbbdb0; font-size: 0.3rem; vertical-align: middle;"></i>
+                Wealth Bridge · Admin Panel · secure management
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Data Store - same localStorage key as customer
+        let accounts = JSON.parse(localStorage.getItem('wealthBridgeAccounts')) || [];
+        let isAdminLoggedIn = false;
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Render accounts
+        function renderAccounts() {
+            const list = document.getElementById('accountList');
+            if (!list) return;
+
+            if (accounts.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #8b7a67;">
+                        <i class="fas fa-users" style="font-size: 2rem; display: block; margin-bottom: 1rem;"></i>
+                        No accounts yet. Customers will appear here when they sign up.
+                    </div>
+                `;
+            } else {
+                list.innerHTML = accounts.map(acc => `
+                    <div class="account-item">
+                        <div class="account-info">
+                            <div class="avatar">${acc.avatar || acc.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}</div>
+                            <div class="account-detail">
+                                <span class="account-name">${acc.name}</span>
+                                <span class="account-id">${acc.id}</span>
+                                <span class="account-plan">${acc.plan || 'Standard'}</span>
+                            </div>
+                        </div>
+                        <div class="balance">$${acc.balance.toFixed(2)}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Update select dropdown
+            const select = document.getElementById('fundAccountSelect');
+            if (select) {
+                select.innerHTML = accounts.map(acc =>
+                    `<option value="${acc.id}">${acc.name} (${acc.id})</option>`
+                ).join('');
+            }
+
+            // Update stats
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = accounts.length;
+            const totalBalance = accounts.reduce((sum, acc) => sum + acc.balance, 0);
+            const zeroBalance = accounts.filter(acc => acc.balance === 0).length;
+
+            document.getElementById('totalAccounts').textContent = total;
+            document.getElementById('totalBalance').textContent = `$${totalBalance.toFixed(2)}`;
+            document.getElementById('zeroBalanceAccounts').textContent = zeroBalance;
+        }
+
+        // Verify admin
+        function verifyAdmin() {
+            const password = document.getElementById('adminPasswordInput').value.trim();
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('adminLoginOverlay').classList.add('hidden');
+                document.getElementById('adminContent').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                isAdminLoggedIn = true;
+                renderAccounts();
+                showToast('🛡️ Admin panel accessed');
+            } else {
+                document.getElementById('adminError').classList.add('show');
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminPasswordInput').focus();
+            }
+        }
+
+        // Logout admin
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminContent').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('adminLoginOverlay').classList.remove('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminError').classList.remove('show');
+            showToast('👋 Logged out of admin');
+        }
+
+        // Fund account
+        function fundAccount() {
+            const select = document.getElementById('fundAccountSelect');
+            const amount = parseFloat(document.getElementById('fundAmount').value) || 0;
+            const ref = document.getElementById('fundReference').value.trim() || 'Deposit';
+
+            if (!select) return;
+            const accountId = select.value;
+            const account = accounts.find(a => a.id === accountId);
+
+            if (!account) { showToast('❌ Account not found'); return; }
+            if (amount <= 0) { showToast('❌ Enter a valid amount'); return; }
+
+            account.balance += amount;
+            localStorage.setItem('wealthBridgeAccounts', JSON.stringify(accounts));
+            renderAccounts();
+            showToast(`💰 Funded ${account.name} with $${amount.toFixed(2)} · ${ref}`);
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3500);
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show login overlay by default
+            document.getElementById('adminLoginOverlay').classList.remove('hidden');
+            document.getElementById('adminContent').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+
+            // If no accounts exist, create a demo one for testing
+            if (accounts.length === 0) {
+                accounts.push({
+                    id: 'WB-1001',
+                    name: 'Demo Customer',
+                    email: 'demo@wealth.com',
+                    phone: '+1 555 123 4567',
+                    age: 30,
+                    plan: 'Premium',
+                    balance: 0,
+                    avatar: 'DC',
+                    password: 'demo123'
+                });
+                localStorage.setItem('wealthBridgeAccounts', JSON.stringify(accounts));
+            }
+        });
+
+        // Enter key support
+        document.getElementById('adminPasswordInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') verifyAdmin();
+        });
+    </script>
+</body>
+</html>

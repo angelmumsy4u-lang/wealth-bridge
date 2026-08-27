@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Bridge · Smart Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f1eb;
+            color: #2b2b2b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Opening Animation */
+        .opening-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f4f1eb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: openingFade 4s ease forwards;
+            pointer-events: none;
+        }
+
+        @keyframes openingFade {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        .opening-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: #2b241d;
+            animation: logoReveal 2s ease forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .opening-logo span {
+            color: #9b8979;
+            font-style: italic;
+        }
+
+        .opening-sub {
+            font-size: 1.2rem;
+            color: #8b7a67;
+            margin-top: 1rem;
+            letter-spacing: 6px;
+            animation: logoReveal 2.2s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .opening-icon {
+            font-size: 3.5rem;
+            color: #9b8979;
+            margin-bottom: 1.5rem;
+            animation: logoReveal 1.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: scale(0.8) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .opening-loader {
+            margin-top: 2.5rem;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #e8e0d7;
+            border-top: 3px solid #8b7a67;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Main Layout */
+        .wealth-wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .wealth-card {
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08), 0 10px 25px rgba(0, 0, 0, 0.03);
+            padding: 2.5rem 2.8rem;
+            border: 1px solid rgba(230, 220, 210, 0.4);
+            margin-bottom: 2rem;
+            min-height: 600px;
+        }
+
+        /* Header */
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e8e0d7;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: #8b7a67;
+            background: #f0ebe5;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 2.1rem;
+            letter-spacing: -0.3px;
+            color: #2b241d;
+        }
+        .brand-name span {
+            font-weight: 400;
+            font-style: italic;
+            color: #9b8979;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .login-btn {
+            padding: 0.6rem 1.8rem;
+            border: 1px solid #ddd2c6;
+            background: transparent;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #5f5244;
+        }
+
+        .login-btn:hover {
+            background: #f0ebe5;
+        }
+
+        .signup-btn {
+            padding: 0.6rem 1.8rem;
+            border: none;
+            background: #2b241d;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #f9f5f0;
+        }
+
+        .signup-btn:hover {
+            background: #1f1914;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #ddd2c6;
+            background: transparent;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #5f5244;
+            display: none;
+        }
+
+        .logout-btn:hover {
+            background: #f0ebe5;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 2rem 0 3rem 0;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .wealth-card { padding: 1.5rem; }
+            .hero-section { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #2b241d;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: #9b8979;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            color: #5f5244;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-content .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content .hero-buttons .btn-primary {
+            padding: 0.8rem 2.5rem;
+            border: none;
+            background: #2b241d;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #f9f5f0;
+            font-size: 1rem;
+        }
+
+        .hero-content .hero-buttons .btn-primary:hover {
+            background: #1f1914;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-content .hero-buttons .btn-secondary {
+            padding: 0.8rem 2.5rem;
+            border: 1px solid #ddd2c6;
+            background: transparent;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #5f5244;
+            font-size: 1rem;
+        }
+
+        .hero-content .hero-buttons .btn-secondary:hover {
+            background: #f0ebe5;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image .phone-mockup {
+            background: #2b241d;
+            border-radius: 2.5rem;
+            padding: 1.2rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            max-width: 320px;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-image .phone-mockup .screen {
+            background: #f4f1eb;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image .phone-mockup .screen .mock-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #2b241d;
+            margin-bottom: 1rem;
+        }
+
+        .hero-image .phone-mockup .screen .mock-balance {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2b241d;
+        }
+
+        .hero-image .phone-mockup .screen .mock-label {
+            color: #8b7a67;
+            font-size: 0.8rem;
+        }
+
+        .hero-image .phone-mockup .screen .mock-chart {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to right, #e8e0d7, #8b7a67, #2b241d);
+            border-radius: 30px;
+            margin: 1rem 0;
+            opacity: 0.3;
+        }
+
+        .hero-image .phone-mockup .screen .mock-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero-image .phone-mockup .screen .mock-stats div {
+            text-align: center;
+        }
+
+        .hero-image .phone-mockup .screen .mock-stats .num {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2b241d;
+        }
+
+        .hero-image .phone-mockup .screen .mock-stats .lbl {
+            font-size: 0.65rem;
+            color: #8b7a67;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 3rem 0;
+            border-top: 1px solid #e8e0d7;
+            margin-top: 2rem;
+        }
+
+        .benefits-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2b241d;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefits-section .subtitle {
+            text-align: center;
+            color: #8b7a67;
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: #faf8f5;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #eae2d9;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .benefit-card .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #ede7e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.8rem;
+            color: #8b7a67;
+        }
+
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #2b241d;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-card p {
+            color: #5f5244;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .benefit-card .highlight {
+            font-weight: 600;
+            color: #2b241d;
+        }
+
+        /* Interest Rates */
+        .interest-section {
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe5 100%);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid #eae2d9;
+        }
+
+        .interest-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2b241d;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .interest-section .subtitle {
+            text-align: center;
+            color: #8b7a67;
+            margin-bottom: 2rem;
+        }
+
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .interest-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #e5dcd2;
+        }
+
+        .interest-card .rate {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2b241d;
+        }
+
+        .interest-card .rate span {
+            font-size: 1rem;
+            color: #8b7a67;
+        }
+
+        .interest-card .plan-name {
+            font-weight: 600;
+            color: #2b241d;
+            margin-top: 0.3rem;
+        }
+
+        .interest-card .plan-desc {
+            color: #8b7a67;
+            font-size: 0.85rem;
+        }
+
+        /* Investment Chart */
+        .chart-section {
+            margin: 3rem 0;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 2rem;
+            border: 1px solid #eae2d9;
+        }
+
+        .chart-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2b241d;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-section .subtitle {
+            text-align: center;
+            color: #8b7a67;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: #faf8f5;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container .chart-line {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 200px;
+            padding: 0 0.5rem;
+        }
+
+        .chart-container .chart-bar {
+            width: 8%;
+            background: #2b241d;
+            border-radius: 8px 8px 0 0;
+            transition: 0.3s;
+            min-height: 20px;
+            position: relative;
+        }
+
+        .chart-container .chart-bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: #8b7a67;
+            font-weight: 500;
+        }
+
+        .chart-container .chart-bar:nth-child(1) { height: 60px; background: #8b7a67; }
+        .chart-container .chart-bar:nth-child(2) { height: 80px; background: #8b7a67; }
+        .chart-container .chart-bar:nth-child(3) { height: 120px; background: #8b7a67; }
+        .chart-container .chart-bar:nth-child(4) { height: 100px; background: #8b7a67; }
+        .chart-container .chart-bar:nth-child(5) { height: 150px; background: #2b241d; }
+        .chart-container .chart-bar:nth-child(6) { height: 180px; background: #2b241d; }
+        .chart-container .chart-bar:nth-child(7) { height: 200px; background: #2b241d; }
+        .chart-container .chart-bar:nth-child(8) { height: 170px; background: #2b241d; }
+        .chart-container .chart-bar:nth-child(9) { height: 190px; background: #2b241d; }
+        .chart-container .chart-bar:nth-child(10) { height: 210px; background: #2b241d; }
+
+        .chart-container .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .chart-container .chart-labels span {
+            font-size: 0.7rem;
+            color: #8b7a67;
+            width: 8%;
+            text-align: center;
+        }
+
+        .chart-up-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(43, 36, 29, 0.05);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            color: #2b7a4b;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .chart-up-indicator i {
+            color: #2b7a4b;
+        }
+
+        /* Lifestyle Images */
+        .lifestyle-section {
+            margin: 3rem 0;
+        }
+
+        .lifestyle-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2b241d;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .lifestyle-section .subtitle {
+            text-align: center;
+            color: #8b7a67;
+            margin-bottom: 2rem;
+        }
+
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .lifestyle-card {
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid #eae2d9;
+            background: #faf8f5;
+            transition: 0.3s;
+        }
+
+        .lifestyle-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .lifestyle-card .image-placeholder {
+            height: 220px;
+            background: #e8e0d7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #8b7a67;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lifestyle-card .image-placeholder .overlay-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(43, 36, 29, 0.7), transparent);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .lifestyle-card .image-placeholder.vacation {
+            background: linear-gradient(135deg, #d4c9bd, #b7a899);
+        }
+
+        .lifestyle-card .image-placeholder.vacation i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .lifestyle-card .image-placeholder.phone-view {
+            background: linear-gradient(135deg, #2b241d, #5f5244);
+        }
+
+        .lifestyle-card .image-placeholder.phone-view i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .lifestyle-card .image-placeholder.retirement {
+            background: linear-gradient(135deg, #8b7a67, #b7a899);
+        }
+
+        .lifestyle-card .image-placeholder.retirement i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .lifestyle-card .card-content {
+            padding: 1.5rem;
+        }
+
+        .lifestyle-card .card-content h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #2b241d;
+            margin-bottom: 0.3rem;
+        }
+
+        .lifestyle-card .card-content p {
+            color: #5f5244;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Auth Forms (hidden by default) */
+        .auth-container {
+            max-width: 520px;
+            margin: 1rem auto;
+            display: none;
+        }
+
+        .auth-container.active {
+            display: block;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e8e0d7;
+            padding-bottom: 1rem;
+            justify-content: center;
+        }
+
+        .auth-tab {
+            padding: 0.6rem 2rem;
+            border: none;
+            background: transparent;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #5f5244;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-tab:hover {
+            background: #f0ebe5;
+        }
+
+        .auth-tab.active {
+            background: #2b241d;
+            color: #f9f5f0;
+        }
+
+        .auth-form {
+            padding: 0.5rem 0;
+        }
+
+        .auth-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #2b241d;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .auth-form .subtitle {
+            color: #8b7a67;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #3d352e;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #ddd2c6;
+            background: #fcfaf7;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #1f1b17;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #a69786;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(166, 151, 134, 0.1);
+        }
+
+        .form-group .input-with-icon {
+            position: relative;
+        }
+
+        .form-group .input-with-icon i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b7a67;
+            font-size: 1rem;
+        }
+
+        .form-group .input-with-icon input {
+            padding-left: 3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 60px;
+            background: #2b241d;
+            color: #f9f5f0;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.5rem;
+        }
+
+        .auth-btn:hover {
+            background: #1f1914;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #8b7a67;
+            font-size: 0.9rem;
+        }
+
+        .auth-switch span {
+            color: #2b241d;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-switch span:hover {
+            text-decoration: underline;
+        }
+
+        /* Customer Dashboard */
+        .customer-dashboard {
+            display: none;
+        }
+
+        .customer-dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .customer-welcome {
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe5 100%);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #eae2d9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .customer-welcome::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(139, 122, 103, 0.03);
+            border-radius: 50%;
+        }
+
+        .customer-welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #2b241d;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .customer-welcome p {
+            color: #5f5244;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .customer-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e5dcd2;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: #8b7a67;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2b241d;
+        }
+
+        .stat-card .stat-label {
+            color: #8b7a67;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e5dcd2;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+            border-color: #c9bbae;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #8b7a67;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card h4 {
+            color: #2b241d;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #8b7a67;
+            font-size: 0.8rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #2b241d;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-note {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #b7a899;
+            text-align: center;
+            letter-spacing: 0.2px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #2b241d;
+            color: #f9f5f0;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 2000;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            display: none;
+            max-width: 400px;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 900px) {
+            .wealth-card { padding: 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .customer-welcome { padding: 1.5rem; }
+            .opening-logo { font-size: 3.5rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content .hero-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Opening Animation -->
+    <div class="opening-overlay" id="openingOverlay">
+        <div class="opening-icon"><i class="fas fa-landmark"></i></div>
+        <div class="opening-logo">Wealth <span>Bridge</span></div>
+        <div class="opening-sub">secure · elegant · trusted</div>
+        <div class="opening-loader"></div>
+    </div>
+
+    <div class="wealth-wrapper">
+
+        <div class="wealth-card">
+
+            <!-- Header -->
+            <div class="brand-header">
+                <div class="logo-area" onclick="showToast('🏦 Wealth Bridge · Est. 1898')">
+                    <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+                    <div class="brand-name">Wealth <span>Bridge</span></div>
+                </div>
+                <div class="header-actions">
+                    <button class="login-btn" onclick="showAuth('login')">Sign In</button>
+                    <button class="signup-btn" onclick="showAuth('signup')">Get Started</button>
+                    <button class="logout-btn" onclick="logout()" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customer Section -->
+            <div id="customerSection">
+
+                <!-- Landing Page Content -->
+                <div id="landingContent">
+
+                    <!-- Hero Section -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1>Build Your <span>Wealth</span> with Confidence</h1>
+                            <p>Join thousands of satisfied customers who trust Wealth Bridge for their savings, investments, and financial growth. Secure banking since 1898.</p>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" onclick="showAuth('signup')">Open Account <i class="fas fa-arrow-right"></i></button>
+                                <button class="btn-secondary" onclick="showAuth('login')">Sign In</button>
+                            </div>
+                            <div style="margin-top: 2rem; display: flex; gap: 2rem; flex-wrap: wrap;">
+                                <div><span style="font-weight: 700; color: #2b241d;">50K+</span> <span style="color: #8b7a67; font-size: 0.9rem;">Active Members</span></div>
+                                <div><span style="font-weight: 700; color: #2b241d;">$2.4B</span> <span style="color: #8b7a67; font-size: 0.9rem;">Assets Managed</span></div>
+                                <div><span style="font-weight: 700; color: #2b241d;">1898</span> <span style="color: #8b7a67; font-size: 0.9rem;">Established</span></div>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <div class="phone-mockup">
+                                <div class="screen">
+                                    <div class="mock-logo">Wealth <span style="font-style: italic; color: #8b7a67;">Bridge</span></div>
+                                    <div class="mock-label">Total Balance</div>
+                                    <div class="mock-balance">$12,450.00</div>
+                                    <div class="mock-chart"></div>
+                                    <div class="mock-stats">
+                                        <div><div class="num">+8.2%</div><div class="lbl">This Year</div></div>
+                                        <div><div class="num">$340</div><div class="lbl">Interest Earned</div></div>
+                                        <div><div class="num">3</div><div class="lbl">Accounts</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Benefits Section -->
+                    <div class="benefits-section">
+                        <h2>Why Choose Wealth Bridge?</h2>
+                        <p class="subtitle">Smart savings, better returns, and a brighter financial future</p>
+                        <div class="benefits-grid">
+                            <div class="benefit-card">
+                                <div class="icon-circle"><i class="fas fa-percent"></i></div>
+                                <h3>Competitive Interest Rates</h3>
+                                <p>Earn up to <span class="highlight">8.5% APY</span> on your savings with our tiered interest system. The more you save, the higher your rate.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="icon-circle"><i class="fas fa-shield-alt"></i></div>
+                                <h3>100% Secure Banking</h3>
+                                <p>Your money is protected with <span class="highlight">bank-grade encryption</span> and FDIC insurance. Sleep soundly knowing your wealth is safe.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="icon-circle"><i class="fas fa-chart-line"></i></div>
+                                <h3>Investment Opportunities</h3>
+                                <p>Access <span class="highlight">exclusive investment portfolios</span> with proven track records. Grow your wealth beyond traditional savings.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="icon-circle"><i class="fas fa-mobile-alt"></i></div>
+                                <h3>Mobile-First Banking</h3>
+                                <p>Manage your accounts anytime, anywhere with our <span class="highlight">intuitive mobile app</span>. Bank on the go with ease.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="icon-circle"><i class="fas fa-clock"></i></div>
+                                <h3>24/7 Customer Support</h3>
+                                <p>Our dedicated team is here for you <span class="highlight">around the clock</span>. Get help whenever you need it.</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="icon-circle"><i class="fas fa-gem"></i></div>
+                                <h3>Premium Benefits</h3>
+                                <p>Enjoy <span class="highlight">exclusive perks</span> including travel insurance, concierge service, and priority support for premium members.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interest Rates -->
+                    <div class="interest-section">
+                        <h2>Weekly Interest Rates</h2>
+                        <p class="subtitle">Competitive returns on every savings plan</p>
+                        <div class="interest-grid">
+                            <div class="interest-card">
+                                <div class="rate">3.5% <span>APY</span></div>
+                                <div class="plan-name">Starter</div>
+                                <div class="plan-desc">Basic savings with great returns</div>
+                            </div>
+                            <div class="interest-card" style="border-color: #8b7a67;">
+                                <div class="rate">5.8% <span>APY</span></div>
+                                <div class="plan-name">Premium</div>
+                                <div class="plan-desc">Enhanced growth for serious savers</div>
+                            </div>
+                            <div class="interest-card" style="border-color: #2b241d;">
+                                <div class="rate">8.5% <span>APY</span></div>
+                                <div class="plan-name">Elite</div>
+                                <div class="plan-desc">Maximum returns for high-value accounts</div>
+                            </div>
+                            <div class="interest-card">
+                                <div class="rate">4.2% <span>APY</span></div>
+                                <div class="plan-name">Custom</div>
+                                <div class="plan-desc">Tailored plans for unique needs</div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 1.5rem; color: #8b7a67; font-size: 0.9rem;">
+                            <i class="fas fa-arrow-up" style="color: #2b7a4b;"></i> Rates updated weekly · Interest compounded daily
+                        </div>
+                    </div>
+
+                    <!-- Investment Chart -->
+                    <div class="chart-section">
+                        <h2>Investment Performance</h2>
+                        <p class="subtitle">Our portfolios consistently outperform the market</p>
+                        <div class="chart-container">
+                            <div class="chart-line">
+                                <div class="chart-bar" data-value="$2.4K"></div>
+                                <div class="chart-bar" data-value="$3.1K"></div>
+                                <div class="chart-bar" data-value="$4.8K"></div>
+                                <div class="chart-bar" data-value="$4.2K"></div>
+                                <div class="chart-bar" data-value="$6.7K"></div>
+                                <div class="chart-bar" data-value="$8.3K"></div>
+                                <div class="chart-bar" data-value="$9.1K"></div>
+                                <div class="chart-bar" data-value="$7.8K"></div>
+                                <div class="chart-bar" data-value="$10.2K"></div>
+                                <div class="chart-bar" data-value="$12.5K"></div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>Jan</span>
+                                <span>Feb</span>
+                                <span>Mar</span>
+                                <span>Apr</span>
+                                <span>May</span>
+                                <span>Jun</span>
+                                <span>Jul</span>
+                                <span>Aug</span>
+                                <span>Sep</span>
+                                <span>Oct</span>
+                            </div>
+                            <div style="text-align: center; margin-top: 1rem;">
+                                <span class="chart-up-indicator">
+                                    <i class="fas fa-arrow-up"></i> +23.4% growth this year
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Images -->
+                    <div class="lifestyle-section">
+                        <h2>Life Beyond Banking</h2>
+                        <p class="subtitle">We help you save for the moments that matter most</p>
+                        <div class="lifestyle-grid">
+                            <div class="lifestyle-card">
+                                <div class="image-placeholder vacation">
+                                    <i class="fas fa-umbrella-beach"></i>
+                                    <div class="overlay-text">Dream Vacations</div>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Retirement Dreams</h4>
+                                    <p>Our customers enjoy peaceful retirements in beautiful locations around the world. Start planning yours today.</p>
+                                </div>
+                            </div>
+
+                            <div class="lifestyle-card">
+                                <div class="image-placeholder phone-view">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div class="overlay-text">Bank on the Go</div>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Mobile Banking</h4>
+                                    <p>Access your Wealth Bridge account from anywhere in the world. Our mobile app makes banking simple and secure.</p>
+                                </div>
+                            </div>
+
+                            <div class="lifestyle-card">
+                                <div class="image-placeholder retirement">
+                                    <i class="fas fa-champagne-glasses"></i>
+                                    <div class="overlay-text">Financial Freedom</div>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Financial Independence</h4>
+                                    <p>Join thousands who have achieved financial freedom through smart saving and investing with Wealth Bridge.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auth Forms -->
+                <div id="authContainer" class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+                        <button class="auth-tab" onclick="switchAuthTab('signup')">Create Account</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="loginForm" class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <p class="subtitle">Sign in to your Wealth Bridge account</p>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="loginEmail" placeholder="you@email.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" placeholder="Enter your password">
+                            </div>
+                        </div>
+                        <button class="auth-btn" onclick="handleLogin()">Sign In <i class="fas fa-arrow-right"></i></button>
+                        <div class="auth-switch">
+                            Don't have an account? <span onclick="switchAuthTab('signup')">Sign up</span>
+                        </div>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <div id="signupForm" class="auth-form" style="display: none;">
+                        <h2>Create Account</h2>
+                        <p class="subtitle">Start your financial journey with us</p>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="signupName" placeholder="John Doe">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="signupEmail" placeholder="you@email.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="signupPhone" placeholder="+1 234 567 8900">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Age</label>
+                                <input type="number" id="signupAge" placeholder="18" min="18" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label>Savings Plan</label>
+                                <select id="signupPlan">
+                                    <option value="Starter">Starter (Basic)</option>
+                                    <option value="Premium" selected>Premium (Growth)</option>
+                                    <option value="Elite">Elite (Wealth)</option>
+                                    <option value="Custom">Custom Plan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signupPassword" placeholder="Create a strong password">
+                            </div>
+                        </div>
+                        <button class="auth-btn" onclick="handleSignup()">Create Account <i class="fas fa-arrow-right"></i></button>
+                        <div class="auth-switch">
+                            Already have an account? <span onclick="switchAuthTab('login')">Sign in</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Dashboard -->
+                <div id="customerDashboard" class="customer-dashboard">
+                    <div class="customer-welcome">
+                        <h2>Welcome, <span id="displayName">Customer</span> 👋</h2>
+                        <p>Your financial dashboard is ready. Here's your overview.</p>
+                        <div class="customer-stats">
+                            <div class="stat-card" onclick="showToast('💰 Total balance: $0.00')">
+                                <i class="fas fa-wallet"></i>
+                                <div class="stat-value" id="totalBalance">$0.00</div>
+                                <div class="stat-label">Total Balance</div>
+                            </div>
+                            <div class="stat-card" onclick="showToast('📈 Monthly growth: +$0.00')">
+                                <i class="fas fa-arrow-up"></i>
+                                <div class="stat-value">+$0.00</div>
+                                <div class="stat-label">This Month</div>
+                            </div>
+                            <div class="stat-card" onclick="showToast('💳 1 active account')">
+                                <i class="fas fa-credit-card"></i>
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">Active Accounts</div>
+                            </div>
+                            <div class="stat-card" onclick="showToast(`📋 ${document.getElementById('displayPlan')?.textContent || 'Premium'} plan`)">
+                                <i class="fas fa-star"></i>
+                                <div class="stat-value" id="displayPlan">Premium</div>
+                                <div class="stat-label">Savings Plan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title"><i class="fas fa-star" style="color: #8b7a67;"></i> Quick Actions</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card" onclick="showToast('💳 Cards section opened')">
+                            <i class="fas fa-credit-card"></i>
+                            <h4>Cards</h4>
+                            <p>Manage your cards</p>
+                        </div>
+                        <div class="feature-card" onclick="showToast('📊 Analytics loaded')">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Analytics</h4>
+                            <p>View insights</p>
+                        </div>
+                        <div class="feature-card" onclick="showToast('💼 Virtual Wallet opened')">
+                            <i class="fas fa-wallet"></i>
+                            <h4>Virtual Wallet</h4>
+                            <p>Digital wallet</p>
+                        </div>
+                        <div class="feature-card" onclick="showToast('📈 Investments portfolio')">
+                            <i class="fas fa-arrow-trend-up"></i>
+                            <h4>Investments</h4>
+                            <p>Your portfolio</p>
+                        </div>
+                        <div class="feature-card" onclick="showToast('🔒 Security settings')">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Security</h4>
+                            <p>Protect account</p>
+                        </div>
+                        <div class="feature-card" onclick="showToast('📋 Recent transactions')">
+                            <i class="fas fa-clock"></i>
+                            <h4>Transactions</h4>
+                            <p>View history</p>
+                        </div>
+                        <div class="feature-card" onclick="showToast('⚙️ Settings opened')">
+                            <i class="fas fa-gear"></i>
+                            <h4>Settings</h4>
+                            <p>Preferences</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <i class="fas fa-circle" style="color: #cbbdb0; font-size: 0.3rem; vertical-align: middle;"></i>
+                Wealth Bridge · secure banking since 1898 · customer accounts start at $0.00
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Data Store
+        let accounts = JSON.parse(localStorage.getItem('wealthBridgeAccounts')) || [];
+
+        let isLoggedIn = false;
+        let loggedInUser = null;
+        let currentAuthTab = 'login';
+
+        // Save to localStorage
+        function saveAccounts() {
+            localStorage.setItem('wealthBridgeAccounts', JSON.stringify(accounts));
+        }
+
+        // Show auth forms
+        function showAuth(tab) {
+            document.getElementById('landingContent').style.display = 'none';
+            document.getElementById('authContainer').classList.add('active');
+            if (tab === 'login') {
+                switchAuthTab('login');
+            } else {
+                switchAuthTab('signup');
+            }
+        }
+
+        // Hide auth, show landing
+        function hideAuth() {
+            document.getElementById('authContainer').classList.remove('active');
+            document.getElementById('landingContent').style.display = 'block';
+        }
+
+        // Handle Login
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!email || !password) {
+                showToast('❌ Please fill in all fields');
+                return;
+            }
+
+            const user = accounts.find(a => a.email === email && a.password === password);
+            if (user) {
+                loggedInUser = user;
+                isLoggedIn = true;
+                showCustomerDashboard(user);
+                showToast(`✅ Welcome back, ${user.name}!`);
+            } else {
+                showToast('❌ Invalid email or password. Please try again.');
+            }
+        }
+
+        // Handle Signup
+        function handleSignup() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const age = document.getElementById('signupAge').value.trim();
+            const plan = document.getElementById('signupPlan').value;
+            const password = document.getElementById('signupPassword').value.trim();
+
+            // Validation
+            if (!name || !email || !phone || !age || !password) {
+                showToast('❌ Please fill in all fields');
+                return;
+            }
+
+            if (parseInt(age) < 18) {
+                showToast('❌ You must be 18 or older to open an account');
+                return;
+            }
+
+            if (accounts.find(a => a.email === email)) {
+                showToast('❌ Email already registered. Please login.');
+                return;
+            }
+
+            // Create account
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            const newId = 'WB-' + (1000 + Math.floor(Math.random() * 9000));
+
+            const newAccount = {
+                id: newId,
+                name: name,
+                email: email,
+                phone: phone,
+                age: parseInt(age),
+                plan: plan,
+                balance: 0,
+                avatar: initials,
+                password: password
+            };
+
+            accounts.push(newAccount);
+            saveAccounts();
+
+            // Auto-login
+            loggedInUser = newAccount;
+            isLoggedIn = true;
+            showCustomerDashboard(newAccount);
+            showToast(`✅ Account created! Welcome ${name}`);
+        }
+
+        // Show customer dashboard
+        function showCustomerDashboard(user) {
+            document.getElementById('authContainer').classList.remove('active');
+            document.getElementById('landingContent').style.display = 'none';
+            document.getElementById('customerDashboard').classList.add('active');
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+
+            // Hide login/signup buttons
+            document.querySelector('.login-btn').style.display = 'none';
+            document.querySelector('.signup-btn').style.display = 'none';
+
+            document.getElementById('displayName').textContent = user.name;
+            document.getElementById('displayPlan').textContent = user.plan || 'Premium';
+
+            // Update balance
+            const total = accounts.reduce((sum, acc) => sum + acc.balance, 0);
+            document.getElementById('totalBalance').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Logout
+        function logout() {
+            isLoggedIn = false;
+            loggedInUser = null;
+            document.getElementById('customerDashboard').classList.remove('active');
+            document.getElementById('logoutBtn').style.display = 'none';
+
+            // Show login/signup buttons
+            document.querySelector('.login-btn').style.display = 'inline-block';
+            document.querySelector('.signup-btn').style.display = 'inline-block';
+
+            document.getElementById('landingContent').style.display = 'block';
+
+            // Reset forms
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPhone').value = '';
+            document.getElementById('signupAge').value = '';
+            document.getElementById('signupPassword').value = '';
+
+            showToast('👋 Logged out successfully');
+        }
+
+        // Auth tabs
+        function switchAuthTab(tab) {
+            currentAuthTab = tab;
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            if (tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('signupForm').style.display = 'none';
+                document.querySelector('.auth-tab:first-child').classList.add('active');
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('signupForm').style.display = 'block';
+                document.querySelector('.auth-tab:last-child').classList.add('active');
+            }
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3500);
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide opening animation after it completes
+            setTimeout(() => {
+                document.getElementById('openingOverlay').style.display = 'none';
+                showToast('🏦 Welcome to Wealth Bridge');
+            }, 4200);
+
+            // Create demo account if none exist
+            if (accounts.length === 0) {
+                accounts.push({
+                    id: 'WB-1001',
+                    name: 'Demo Customer',
+                    email: 'demo@wealth.com',
+                    phone: '+1 555 123 4567',
+                    age: 30,
+                    plan: 'Premium',
+                    balance: 0,
+                    avatar: 'DC',
+                    password: 'demo123'
+                });
+                saveAccounts();
+            }
+
+            // Check if user was logged in (session persistence)
+            // For demo, we don't auto-login
+        });
+
+        // Enter key support
+        document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        document.getElementById('loginEmail').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        document.getElementById('signupPassword').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') handleSignup();
+        });
+    </script>
+</body>
+</html>
